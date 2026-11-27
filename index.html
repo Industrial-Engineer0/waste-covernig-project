@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مختبر التغطية المثلى – بحوث العمليات</title>
 <meta name="description" content="محاكاة تفاعلية لمسألة تغطية المجموعات (Set Covering) لتحديد مواقع حاويات النفايات بأقل تكلفة.">
-<link rel="icon" href="logo-color.png">
+<link rel="icon" href="assets/logo-color.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/style.css">
 <script>
 /* شعار جامعة أم القرى (مسارات نسبية لتعمل تحت أي مسار في GitHub Pages) */
-window.UQU_LOGO='logo-color.png';window.UQU_LOGO_W='logo-white.png';
+window.UQU_LOGO='assets/logo-color.png';window.UQU_LOGO_W='assets/logo-white.png';
 (function(){var d=document.documentElement;try{if(window.UQU_LOGO&&!sessionStorage.getItem('uqu-intro')){d.classList.add('intro');setTimeout(function(){d.classList.remove('intro')},8000)}}catch(e){}})();
 </script>
 </head>
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
-<div id="intro" aria-hidden="true"><div class="lg"><img src="logo-white.png" alt="Logo"></div></div>
+<div id="intro" aria-hidden="true"><div class="lg"><img alt=""></div></div>
 <nav aria-label="القائمة الرئيسية">
-<a href="#top" class="on">الرئيسية</a><a href="#model">النموذج</a><a href="#sim">المحاكاة</a><a href="#solver">المحلل</a><a href="#sens">الحساسية</a>
+<a href="#top" class="on">الرئيسية</a><a href="#problem">المشكلة</a><a href="#data">البيانات</a><a href="#model">النموذج</a><a href="#sim">المحاكاة</a><a href="#solver">الحل</a><a href="#sens">الحساسية</a><a href="#reco">التوصية</a><a href="#refs">المراجع</a>
 </nav>
 
 <section class="hero" id="top">
@@ -32,6 +32,28 @@ window.UQU_LOGO='logo-color.png';window.UQU_LOGO_W='logo-white.png';
 <div class="glass stat"><b id="h-r">150 م</b><span>نصف قطر التغطية</span></div>
 </div>
 </section>
+
+<section id="problem">
+<h2>تعريف المشكلة والهدف</h2>
+<p class="lead">قرار تخطيطي صغير: أين نضع حاويات النفايات في حي سكني (حالة افتراضية)؟</p>
+<div class="grid2">
+<div class="glass"><h3>وصف المشكلة</h3><p>حي سكني افتراضي يتكوّن من أربعة مربعات (A–D). توجد ثلاثة مواقع مرشحة لوضع الحاويات (S1–S3)، ولكل موقع تكلفة سنوية للتركيب والخدمة. يجب ألا يبعد أي مربع عن حاوية مفتوحة أكثر من R = 150 متراً.</p></div>
+<div class="glass"><h3>القرار والهدف</h3><ul><li>القرار: أي المواقع الثلاثة نفتح؟</li><li>الهدف: أقل تكلفة سنوية إجمالية.</li><li>القيد: تغطية كل مربع مرة واحدة على الأقل.</li></ul></div>
+<div class="glass" style="grid-column:1/-1"><h3>لماذا هذه الطريقة؟</h3><p>القرار «نفتح أو لا نفتح» لكل موقع، والقيود خطية، فالنموذج برمجة خطية ثنائية (0-1) تُعرف بمسألة تغطية المجموعات (Set Covering). حجمها صغير (3 متغيرات و4 قيود) فيمكن حلها بالتعداد الكامل والتحقق منها بـ Excel Solver.</p></div>
+</div></section>
+
+<section id="data">
+<h2>البيانات والافتراضات</h2>
+<p class="lead">كل الأرقام هنا <b>افتراضية (Assumed)</b> وُضعت لتوضيح الطريقة، والوحدات: متر (م) وريال سعودي (ر.س).</p>
+<div class="grid2">
+<div class="glass tw"><h3>المواقع المرشحة</h3><table id="dt-s"></table></div>
+<div class="glass tw"><h3>المربعات السكنية</h3><table id="dt-b"></table></div>
+<div class="glass" style="grid-column:1/-1"><h3>الافتراضات</h3><ul>
+<li>يُغطّى المربع إذا كانت المسافة المستقيمة بينه وبين الموقع ≤ R = 150 م (افتراض).</li>
+<li>التكلفة سنوية وثابتة لكل موقع، بغض النظر عن كمية النفايات (افتراض).</li>
+<li>الإحداثيات والتكاليف مختارة من قبل الطالب وليست قياسات حقيقية (مسموح بحالة افتراضية حسب دليل المشروع).</li>
+<li>بنية النموذج مأخوذة من مراجع مسألة التغطية المذكورة في قسم المراجع.</li></ul></div>
+</div></section>
 
 <section id="model">
 <h2>النموذج الرياضي</h2>
@@ -84,12 +106,35 @@ window.UQU_LOGO='logo-color.png';window.UQU_LOGO_W='logo-white.png';
 <label><span>تكلفة S1</span><b id="c1v"></b></label><input type="range" id="c1" min="400" max="2000" step="50" value="1000">
 <label><span>تكلفة S2</span><b id="c2v"></b></label><input type="range" id="c2" min="400" max="2000" step="50" value="1200">
 <label><span>تكلفة S3</span><b id="c3v"></b></label><input type="range" id="c3" min="400" max="2000" step="50" value="800">
+<div class="row"><button class="btn" id="p1">جرّب: تكلفة S3 = 1,100</button><button class="btn sec" id="p0">الحالة الأساسية</button></div>
 </div>
 <div class="glass"><h3>التكلفة المثلى مقابل نصف القطر</h3><svg id="ch" viewBox="0 0 600 230" dir="ltr" style="width:100%"></svg><p id="ins" style="color:var(--mu);font-size:.9rem;margin-top:8px"></p></div>
+<div class="glass tw" style="grid-column:1/-1"><h3>مقارنة الحالة الأساسية بالحالة الحالية (تغيير مدخل واحد)</h3><table id="cmp"></table><p id="rng" style="color:var(--mu);font-size:.9rem;margin-top:10px"></p></div>
 </div>
 </section>
+
+<section id="reco">
+<h2>التوصية والقيود</h2>
+<p class="lead">النتيجة في الحالة الأساسية (البيانات الافتراضية أعلاه).</p>
+<div class="grid2">
+<div class="glass"><h3>التوصية</h3><p>ركّب الحاويات في الموقعين <b>S2 و S3</b> بتكلفة سنوية <b>2,000 ر.س</b>. هذا يوفّر 200 ر.س (نحو 9%) مقارنة بـ S1 + S2، و1,000 ر.س (نحو 33%) مقارنة بفتح المواقع الثلاثة. الموقع S2 إلزامي لأنه الوحيد الذي يغطي المربع C.</p></div>
+<div class="glass"><h3>حدود النتيجة</h3><ul>
+<li>البيانات افتراضية، ولا بد من قياسات ميدانية قبل التطبيق.</li>
+<li>المسافة مستقيمة وليست مسافة المشي الفعلية في الشوارع.</li>
+<li>لا يشمل النموذج سعة الحاوية أو كمية النفايات في كل مربع.</li>
+<li>التغطية ثنائية (مغطى أو لا)، ولا تُقاس جودة الخدمة.</li></ul></div>
+</div></section>
+
+<section id="refs">
+<h2>المراجع والملفات</h2>
+<div class="grid2">
+<div class="glass"><h3>المراجع</h3><ul>
+<li>Toregas, C., Swain, R., ReVelle, C., &amp; Bergman, L. (1971). The Location of Emergency Service Facilities. <i>Operations Research</i>, 19(6), 1363–1373. <a class="lk" href="https://doi.org/10.1287/opre.19.6.1363" target="_blank" rel="noopener">doi.org/10.1287/opre.19.6.1363</a></li>
+<li>Church, R., &amp; ReVelle, C. (1974). The maximal covering location problem. <i>Papers of the Regional Science Association</i>, 32, 101–118. <a class="lk" href="https://doi.org/10.1007/BF01942293" target="_blank" rel="noopener">doi.org/10.1007/BF01942293</a></li></ul></div>
+<div class="glass"><h3>ملف النموذج</h3><p>ملف Excel يحتوي النموذج الأساسي والحالة المعدلة والتعداد الكامل وإعدادات Solver.</p><p style="margin-top:12px"><a class="btn" href="assets/IE3103_Model.xlsx" download>تحميل IE3103_Model.xlsx</a></p></div>
+</div></section>
 <footer>مشروع بحوث العمليات · نموذج تغطية المجموعات الثنائي</footer>
 
-<script src="app.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
