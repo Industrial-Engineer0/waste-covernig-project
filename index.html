@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مختبر التغطية المثلى – بحوث العمليات</title>
+<title>Optimal Coverage Lab</title>
 <meta name="description" content="محاكاة تفاعلية لمسألة تغطية المجموعات (Set Covering) لتحديد مواقع حاويات النفايات بأقل تكلفة.">
 <link rel="icon" href="assets/logo-color.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,123 +18,100 @@ window.UQU_LOGO='assets/logo-color.png';window.UQU_LOGO_W='assets/logo-white.png
 <body>
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <div id="intro" aria-hidden="true"><div class="lg"><img alt=""></div></div>
-<nav aria-label="القائمة الرئيسية">
-<a href="#top" class="on">الرئيسية</a><a href="#problem">المشكلة</a><a href="#data">البيانات</a><a href="#model">النموذج</a><a href="#sim">المحاكاة</a><a href="#solver">الحل</a><a href="#sens">الحساسية</a><a href="#reco">التوصية</a><a href="#refs">المراجع</a>
+<nav aria-label="Main">
+<div class="lsw" role="group" aria-label="Language"><button type="button" data-l="ar">عربي</button><button type="button" data-l="en">EN</button></div>
+<a href="#top" class="on" data-i="n-home"></a><a href="#problem" data-i="n-prob"></a><a href="#data" data-i="n-data"></a><a href="#model" data-i="n-model"></a><a href="#sim" data-i="n-sim"></a><a href="#solver" data-i="n-solve"></a><a href="#sens" data-i="n-sens"></a><a href="#reco" data-i="n-reco"></a><a href="#refs" data-i="n-refs"></a>
 </nav>
 
 <section class="hero" id="top">
-<h1>أين نضع الحاويات<br>بأقل تكلفة؟</h1>
-<p>نمذجة مسألة تغطية المجموعات (Set Covering) لحي سكني: اختر المواقع، شاهد التغطية، ودع المحلل يثبت الحل الأمثل.</p>
-<div class="cta"><a class="btn" href="#sim">ابدأ المحاكاة</a><a class="btn sec" href="#model">اقرأ النموذج</a></div>
+<h1 data-h="h1"></h1>
+<p data-i="hp"></p>
+<div class="cta"><a class="btn" href="#sim" data-i="hc1"></a><a class="btn sec" href="#model" data-i="hc2"></a></div>
 <div class="stats">
-<div class="glass stat"><b id="h-z">–</b><span>التكلفة المثلى (ر.س)</span></div>
-<div class="glass stat"><b id="h-s">–</b><span>المواقع المختارة</span></div>
-<div class="glass stat"><b id="h-r">150 م</b><span>نصف قطر التغطية</span></div>
+<div class="glass stat"><b id="h-z">–</b><span data-i="hs1"></span></div>
+<div class="glass stat"><b id="h-s">–</b><span data-i="hs2"></span></div>
+<div class="glass stat"><b id="h-r">150</b><span data-i="hs3"></span></div>
 </div>
 </section>
 
 <section id="problem">
-<h2>تعريف المشكلة والهدف</h2>
-<p class="lead">قرار تخطيطي صغير: أين نضع حاويات النفايات في حي سكني (حالة افتراضية)؟</p>
+<h2 data-i="p-h"></h2><p class="lead" data-i="p-lead"></p>
 <div class="grid2">
-<div class="glass"><h3>وصف المشكلة</h3><p>حي سكني افتراضي يتكوّن من أربعة مربعات (A–D). توجد ثلاثة مواقع مرشحة لوضع الحاويات (S1–S3)، ولكل موقع تكلفة سنوية للتركيب والخدمة. يجب ألا يبعد أي مربع عن حاوية مفتوحة أكثر من R = 150 متراً.</p></div>
-<div class="glass"><h3>القرار والهدف</h3><ul><li>القرار: أي المواقع الثلاثة نفتح؟</li><li>الهدف: أقل تكلفة سنوية إجمالية.</li><li>القيد: تغطية كل مربع مرة واحدة على الأقل.</li></ul></div>
-<div class="glass" style="grid-column:1/-1"><h3>لماذا هذه الطريقة؟</h3><p>القرار «نفتح أو لا نفتح» لكل موقع، والقيود خطية، فالنموذج برمجة خطية ثنائية (0-1) تُعرف بمسألة تغطية المجموعات (Set Covering). حجمها صغير (3 متغيرات و4 قيود) فيمكن حلها بالتعداد الكامل والتحقق منها بـ Excel Solver.</p></div>
+<div class="glass"><h3 data-i="p-c1t"></h3><p data-i="p-c1"></p></div>
+<div class="glass"><h3 data-i="p-c2t"></h3><ul data-h="p-c2"></ul></div>
+<div class="glass" style="grid-column:1/-1"><h3 data-i="p-c3t"></h3><p data-i="p-c3"></p></div>
 </div></section>
 
 <section id="data">
-<h2>البيانات والافتراضات</h2>
-<p class="lead">كل الأرقام هنا <b>افتراضية (Assumed)</b> وُضعت لتوضيح الطريقة، والوحدات: متر (م) وريال سعودي (ر.س).</p>
+<h2 data-i="d-h"></h2><p class="lead" data-h="d-lead"></p>
 <div class="grid2">
-<div class="glass tw"><h3>المواقع المرشحة</h3><table id="dt-s"></table></div>
-<div class="glass tw"><h3>المربعات السكنية</h3><table id="dt-b"></table></div>
-<div class="glass" style="grid-column:1/-1"><h3>الافتراضات</h3><ul>
-<li>يُغطّى المربع إذا كانت المسافة المستقيمة بينه وبين الموقع ≤ R = 150 م (افتراض).</li>
-<li>التكلفة سنوية وثابتة لكل موقع، بغض النظر عن كمية النفايات (افتراض).</li>
-<li>الإحداثيات والتكاليف مختارة من قبل الطالب وليست قياسات حقيقية (مسموح بحالة افتراضية حسب دليل المشروع).</li>
-<li>بنية النموذج مأخوذة من مراجع مسألة التغطية المذكورة في قسم المراجع.</li></ul></div>
+<div class="glass tw"><h3 data-i="d-t1"></h3><table id="dt-s"></table></div>
+<div class="glass tw"><h3 data-i="d-t2"></h3><table id="dt-b"></table></div>
+<div class="glass" style="grid-column:1/-1"><h3 data-i="d-t3"></h3><ul data-h="d-a"></ul></div>
 </div></section>
 
 <section id="model">
-<h2>النموذج الرياضي</h2>
-<p class="lead">ثلاثة مواقع مرشحة وأربعة مربعات سكنية. كل مربع يجب أن تغطيه حاوية واحدة على الأقل ضمن نصف القطر R.</p>
+<h2 data-i="m-h"></h2><p class="lead" data-i="m-lead"></p>
 <div class="grid2">
-<div class="glass"><h3>المجموعات والمعاملات</h3><ul>
-<li>المواقع المرشحة: <span class="m">j ∈ {S1, S2, S3}</span></li>
-<li>المربعات السكنية: <span class="m">i ∈ {A, B, C, D}</span></li>
-<li>التكلفة: <span class="m" id="m-c"></span></li>
-<li>مصفوفة التغطية: <span class="m">a<sub>ij</sub> = 1 إذا d<sub>ij</sub> ≤ R</span></li></ul></div>
-<div class="glass"><h3>متغيرات القرار والهدف</h3><ul>
-<li><span class="m">x<sub>j</sub> ∈ {0, 1}</span> ← هل نفتح الموقع j؟</li>
-<li>الهدف: <span class="m" id="m-z"></span></li></ul></div>
-<div class="glass" style="grid-column:1/-1"><h3>القيود (تتحدث مع تغيير نصف القطر)</h3><ul id="m-cons" class="grid2"></ul></div>
-</div>
-</section>
+<div class="glass"><h3 data-i="m-c1t"></h3><ul data-h="m-c1"></ul></div>
+<div class="glass"><h3 data-i="m-c2t"></h3><ul data-h="m-c2"></ul></div>
+<div class="glass" style="grid-column:1/-1"><h3 data-i="m-c3t"></h3><ul id="m-cons" class="grid2"></ul></div>
+</div></section>
 
 <section id="sim">
-<h2>المحاكاة التفاعلية</h2>
-<p class="lead">اضغط على الموقع داخل الخريطة أو من القائمة لفتحه أو إغلاقه.</p>
+<h2 data-i="s-h"></h2><p class="lead" data-i="s-lead"></p>
 <div class="sim">
 <div class="cv"><canvas id="cv" width="600" height="420"></canvas>
-<div class="tb"><span id="tb-r"></span><button id="tg">إخفاء المسافات</button></div></div>
+<div class="tb"><span id="tb-r"></span><button id="tg" type="button"></button></div></div>
 <div class="side">
-<div class="glass"><h3>المواقع المرشحة</h3><div id="sbs"></div>
-<div class="row"><button class="btn" id="opt">اعرض الحل الأمثل</button><button class="btn sec" id="rs">تفريغ</button></div></div>
-<div class="glass"><h3>المؤشرات</h3>
-<div class="kv"><span>تغطية الحي</span><b id="pc">0%</b></div><div class="bar"><i id="fl"></i></div>
-<div class="kv"><span>التكلفة Z</span><b id="zv">0 ر.س</b></div>
-<div class="kv"><span>الحالة</span><span class="bd" id="bd"></span></div><div class="al" id="al"></div></div>
-<div class="glass"><h3>تحقق القيود</h3><ul class="cl" id="cl"></ul></div>
+<div class="glass"><h3 data-i="s-c1t"></h3><div id="sbs"></div>
+<div class="row"><button class="btn" id="opt" data-i="s-opt"></button><button class="btn sec" id="rs" data-i="s-rs"></button></div></div>
+<div class="glass"><h3 data-i="s-c2t"></h3>
+<div class="kv"><span data-i="s-cov"></span><b id="pc">0%</b></div><div class="bar"><i id="fl"></i></div>
+<div class="kv"><span data-i="s-z"></span><b id="zv">0</b></div>
+<div class="kv"><span data-i="s-st"></span><span class="bd" id="bd"></span></div><div class="al" id="al"></div></div>
+<div class="glass"><h3 data-i="s-c3t"></h3><ul class="cl" id="cl"></ul></div>
 </div></div>
 </section>
 
 <section id="solver">
-<h2>المحلل: التعداد الكامل</h2>
-<p class="lead">مع 3 مواقع هناك 2³ = 8 حالات فقط، فيمكن فحصها كلها وإثبات الأمثلية.</p>
+<h2 data-i="v-h"></h2><p class="lead" data-i="v-lead"></p>
 <div class="grid2">
-<div class="glass"><h3>خطوات الحل</h3><ol class="steps" id="st" style="padding-right:20px"></ol></div>
-<div class="glass tw"><table><thead><tr><th>x₁ x₂ x₃</th><th>التكلفة</th><th>المغطى</th><th>الحكم</th></tr></thead><tbody id="tb"></tbody></table></div>
-</div>
-</section>
+<div class="glass"><h3 data-i="v-c1t"></h3><ol class="steps" id="st" style="padding-inline-start:20px"></ol></div>
+<div class="glass tw"><table><thead><tr><th>x₁ x₂ x₃</th><th data-i="v-th1"></th><th data-i="v-th2"></th><th data-i="v-th3"></th></tr></thead><tbody id="tb"></tbody></table></div>
+</div></section>
 
 <section id="sens">
-<h2>تحليل الحساسية</h2>
-<p class="lead">غيّر نصف القطر أو تكلفة أي موقع وراقب متى يتبدل الحل الأمثل.</p>
+<h2 data-i="e-h"></h2><p class="lead" data-i="e-lead"></p>
 <div class="grid2">
-<div class="glass sl">
-<label><span>نصف القطر R</span><b id="rv">150 م</b></label><input type="range" id="rg" min="80" max="250" step="5" value="150">
-<label><span>تكلفة S1</span><b id="c1v"></b></label><input type="range" id="c1" min="400" max="2000" step="50" value="1000">
-<label><span>تكلفة S2</span><b id="c2v"></b></label><input type="range" id="c2" min="400" max="2000" step="50" value="1200">
-<label><span>تكلفة S3</span><b id="c3v"></b></label><input type="range" id="c3" min="400" max="2000" step="50" value="800">
-<div class="row"><button class="btn" id="p1">جرّب: تكلفة S3 = 1,100</button><button class="btn sec" id="p0">الحالة الأساسية</button></div>
-</div>
-<div class="glass"><h3>التكلفة المثلى مقابل نصف القطر</h3><svg id="ch" viewBox="0 0 600 230" dir="ltr" style="width:100%"></svg><p id="ins" style="color:var(--mu);font-size:.9rem;margin-top:8px"></p></div>
-<div class="glass tw" style="grid-column:1/-1"><h3>مقارنة الحالة الأساسية بالحالة الحالية (تغيير مدخل واحد)</h3><table id="cmp"></table><p id="rng" style="color:var(--mu);font-size:.9rem;margin-top:10px"></p></div>
+<div class="glass" style="grid-column:1/-1"><div class="sl2">
+<div><label><span data-i="e-r"></span><b id="rv"></b></label><input type="range" id="rg" min="80" max="250" step="5" value="150"></div>
+<div><label><span data-i="e-cs" data-a="S1"></span><b id="c1v"></b></label><input type="range" id="c1" min="400" max="2000" step="50" value="1000"></div>
+<div><label><span data-i="e-cs" data-a="S2"></span><b id="c2v"></b></label><input type="range" id="c2" min="400" max="2000" step="50" value="1200"></div>
+<div><label><span data-i="e-cs" data-a="S3"></span><b id="c3v"></b></label><input type="range" id="c3" min="400" max="2000" step="50" value="800"></div>
+<div class="row"><button class="btn" id="p1" data-i="e-p1"></button><button class="btn sec" id="p0" data-i="e-p0"></button></div>
+</div></div>
+<div class="glass" style="grid-column:1/-1"><h3 data-i="e-ct"></h3><svg id="ch" viewBox="0 0 900 300" dir="ltr" style="width:100%;display:block"></svg><p id="ins" style="color:var(--mu);font-size:.9rem;margin-top:8px"></p></div>
+<div class="glass tw" style="grid-column:1/-1"><h3 data-i="e-cmt"></h3><table id="cmp"></table><p id="rng" style="color:var(--mu);font-size:.9rem;margin-top:10px"></p></div>
 </div>
 </section>
 
 <section id="reco">
-<h2>التوصية والقيود</h2>
-<p class="lead">النتيجة في الحالة الأساسية (البيانات الافتراضية أعلاه).</p>
+<h2 data-i="r-h"></h2><p class="lead" data-i="r-lead"></p>
 <div class="grid2">
-<div class="glass"><h3>التوصية</h3><p>ركّب الحاويات في الموقعين <b>S2 و S3</b> بتكلفة سنوية <b>2,000 ر.س</b>. هذا يوفّر 200 ر.س (نحو 9%) مقارنة بـ S1 + S2، و1,000 ر.س (نحو 33%) مقارنة بفتح المواقع الثلاثة. الموقع S2 إلزامي لأنه الوحيد الذي يغطي المربع C.</p></div>
-<div class="glass"><h3>حدود النتيجة</h3><ul>
-<li>البيانات افتراضية، ولا بد من قياسات ميدانية قبل التطبيق.</li>
-<li>المسافة مستقيمة وليست مسافة المشي الفعلية في الشوارع.</li>
-<li>لا يشمل النموذج سعة الحاوية أو كمية النفايات في كل مربع.</li>
-<li>التغطية ثنائية (مغطى أو لا)، ولا تُقاس جودة الخدمة.</li></ul></div>
+<div class="glass"><h3 data-i="r-c1t"></h3><p data-h="r-c1"></p></div>
+<div class="glass"><h3 data-i="r-c2t"></h3><ul data-h="r-c2"></ul></div>
 </div></section>
 
 <section id="refs">
-<h2>المراجع والملفات</h2>
+<h2 data-i="f-h"></h2>
 <div class="grid2">
-<div class="glass"><h3>المراجع</h3><ul>
+<div class="glass"><h3 data-i="f-c1t"></h3><ul>
 <li>Toregas, C., Swain, R., ReVelle, C., &amp; Bergman, L. (1971). The Location of Emergency Service Facilities. <i>Operations Research</i>, 19(6), 1363–1373. <a class="lk" href="https://doi.org/10.1287/opre.19.6.1363" target="_blank" rel="noopener">doi.org/10.1287/opre.19.6.1363</a></li>
 <li>Church, R., &amp; ReVelle, C. (1974). The maximal covering location problem. <i>Papers of the Regional Science Association</i>, 32, 101–118. <a class="lk" href="https://doi.org/10.1007/BF01942293" target="_blank" rel="noopener">doi.org/10.1007/BF01942293</a></li></ul></div>
-<div class="glass"><h3>ملف النموذج</h3><p>ملف Excel يحتوي النموذج الأساسي والحالة المعدلة والتعداد الكامل وإعدادات Solver.</p><p style="margin-top:12px"><a class="btn" href="assets/IE3103_Model.xlsx" download>تحميل IE3103_Model.xlsx</a></p></div>
+<div class="glass"><h3 data-i="f-c2t"></h3><p data-i="f-c2"></p><p style="margin-top:12px"><a class="btn" href="assets/IE3103_Model.xlsx" download data-i="f-dl"></a></p></div>
 </div></section>
-<footer>مشروع بحوث العمليات · نموذج تغطية المجموعات الثنائي</footer>
-
+<footer data-i="foot"></footer>
 <script src="js/app.js"></script>
 </body>
 </html>
