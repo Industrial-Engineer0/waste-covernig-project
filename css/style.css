@@ -100,3 +100,7 @@ section>h2+.grid2{margin-top:30px}
 .sl2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 32px}
 .sl2 label{display:flex;justify-content:space-between;font-size:.92rem;font-weight:500;margin-bottom:6px}
 .sl2 .row{grid-column:1/-1;max-width:520px}
+.row .btn{text-align:center}
+@keyframes sbp{0%{transform:scale(.95)}55%{transform:scale(1.035)}100%{transform:scale(1)}}
+.sb.pulse{animation:sbp .45s cubic-bezier(.34,1.56,.64,1)}
+@media(prefers-reduced-motion:reduce){.sb.pulse{animation:none}}
