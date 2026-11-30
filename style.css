@@ -89,3 +89,29 @@ footer{text-align:center;color:var(--mu);padding:60px 20px 80px;font-size:.9rem}
 #intro.out{opacity:0;pointer-events:none}
 #intro.out .lg{opacity:0;transform:scale(1.06);transition-duration:.8s}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.bg i{animation:none!important}}
+
+a.lk{color:var(--ac);text-underline-offset:3px;word-break:break-all}
+.glass p{margin-bottom:4px}
+
+section>h2+.grid2{margin-top:30px}
+.lsw{display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--ln);margin-inline-end:6px;flex:none}
+.lsw button{border:0;background:transparent;color:var(--tx);font:inherit;font-size:.82rem;font-weight:700;padding:5px 13px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.lsw button.on{background:var(--ac);color:var(--on)}
+.sl2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 32px}
+.sl2 label{display:flex;justify-content:space-between;font-size:.92rem;font-weight:500;margin-bottom:6px}
+.sl2 .row{grid-column:1/-1;max-width:520px}
+.row .btn{text-align:center}
+@keyframes sbp{0%{transform:scale(.95)}55%{transform:scale(1.035)}100%{transform:scale(1)}}
+.sb.pulse{animation:sbp .45s cubic-bezier(.34,1.56,.64,1)}
+@media(prefers-reduced-motion:reduce){.sb.pulse{animation:none}}
+.credit{padding-top:70px}
+.credit p{margin:0}
+.orn{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:24px}
+.orn i{height:1px;width:80px;background:linear-gradient(90deg,transparent,var(--gd))}
+.orn i:last-child{transform:scaleX(-1)}
+.orn b{width:7px;height:7px;transform:rotate(45deg);background:var(--gd);border-radius:2px}
+.cr-l{font-size:.85rem;font-weight:500;color:color-mix(in srgb,var(--gd) 70%,var(--tx));margin-bottom:6px}
+html[lang=en] .cr-l{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase}
+.cr-n{font-size:1.5rem;font-weight:800;color:var(--hd);margin-bottom:6px}
+.cr-s{color:var(--mu);font-size:.92rem;margin-bottom:20px}
+.cr-f{font-size:.8rem;opacity:.75}
